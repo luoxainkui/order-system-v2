@@ -64,7 +64,7 @@ async function handleSave() {
 }
 
 async function handleDelete(row) {
-  try { await ElMessageBox.confirm(`确定删除客户 ${row.name}？`, '删除确认', { type: 'warning' }) } catch { return }
+  try { await ElMessageBox.confirm(`确定删除客户 ${row.name}?`, '删除确认', { type: 'warning' }) } catch { return }
   await api.deleteCustomer(row.id)
   ElMessage.success('删除成功')
   fetchList()

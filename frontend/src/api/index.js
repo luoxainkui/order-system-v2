@@ -7,7 +7,7 @@ import dayjs from 'dayjs'
  */
 
 const http = axios.create({
-  baseURL: '/api/v1',
+  baseURL: '/api',
   timeout: 10000,
 })
 
@@ -120,13 +120,36 @@ const mockSalesReport = {
 // API 方法
 // ══════════════════════════════════════════════
 
+/**
+ * API 统一出口
+ * @namespace api
+ * @description 5 个业务模块 + 仪表盘，全部返回 Promise<ApiResponse<T>>
+ *
+ * 类型引用（JSDoc）：
+ * - ApiResponse<T>, PageParams, PageResult<T> → @/types/common
+ * - DashboardStats → @/types/dashboard
+ * - Order, OrderForm → @/types/order
+ * - Customer, CustomerForm → @/types/customer
+ * - Stock, StockForm → @/types/stock
+ * - SalesReport → @/types/report
+ * - SystemSettings, SettingsForm → @/types/setting
+ */
 export const api = {
   // ═══ 仪表盘 ═══
+  /**
+   * 获取仪表盘统计数据
+   * @returns {Promise<import('@/types/common').ApiResponse<import('@/types/dashboard').DashboardStats>>}
+   */
   getDashboardStats() {
     return Promise.resolve({ code: 200, data: mockDashboardStats })
   },
 
   // ═══ 订单 ═══
+  /**
+   * 获取订单列表（分页+搜索）
+   * @param {import('@/types/common').PageParams} [params]
+   * @returns {Promise<import('@/types/common').ApiResponse<import('@/types/common').PageResult<import('@/types/order').Order>>>}
+   */
   getOrders(params = {}) {
     let list = [...mockOrders]
     const { page = 1, size = 10, keyword = '', status = '' } = params
@@ -159,24 +182,50 @@ export const api = {
     })
   },
 
+  /**
+   * 获取单个订单详情
+   * @param {number} id - 订单ID
+   * @returns {Promise<import('@/types/common').ApiResponse<import('@/types/order').Order>>}
+   */
   getOrder(id) {
     const order = mockOrders.find((o) => o.id === Number(id)) || mockOrders[0]
     return Promise.resolve({ code: 200, data: order })
   },
 
+  /**
+   * 创建订单
+   * @param {import('@/types/order').OrderForm} data - 订单表单
+   * @returns {Promise<import('@/types/common').ApiResponse<import('@/types/order').Order>>}
+   */
   createOrder(data) {
     return Promise.resolve({ code: 200, msg: '创建成功', data: { id: Date.now(), ...data } })
   },
 
+  /**
+   * 更新订单
+   * @param {number} id - 订单ID
+   * @param {import('@/types/order').OrderForm} data - 订单表单
+   * @returns {Promise<import('@/types/common').ApiResponse<null>>}
+   */
   updateOrder(id, data) {
     return Promise.resolve({ code: 200, msg: '修改成功', data: { id, ...data } })
   },
 
+  /**
+   * 删除订单
+   * @param {number} id - 订单ID
+   * @returns {Promise<import('@/types/common').ApiResponse<null>>}
+   */
   deleteOrder(id) {
     return Promise.resolve({ code: 200, msg: '删除成功' })
   },
 
   // ═══ 客户 ═══
+  /**
+   * 获取客户列表（分页+搜索）
+   * @param {import('@/types/common').PageParams} [params]
+   * @returns {Promise<import('@/types/common').ApiResponse<import('@/types/common').PageResult<import('@/types/customer').Customer>>>}
+   */
   getCustomers(params = {}) {
     let list = [...mockCustomers]
     const { page = 1, size = 10, keyword = '' } = params
@@ -201,19 +250,40 @@ export const api = {
     })
   },
 
+  /**
+   * 添加客户
+   * @param {import('@/types/customer').CustomerForm} data - 客户表单
+   * @returns {Promise<import('@/types/common').ApiResponse<import('@/types/customer').Customer>>}
+   */
   createCustomer(data) {
     return Promise.resolve({ code: 200, msg: '添加成功', data: { id: Date.now(), ...data } })
   },
 
+  /**
+   * 更新客户
+   * @param {number} id - 客户ID
+   * @param {import('@/types/customer').CustomerForm} data - 客户表单
+   * @returns {Promise<import('@/types/common').ApiResponse<null>>}
+   */
   updateCustomer(id, data) {
     return Promise.resolve({ code: 200, msg: '修改成功' })
   },
 
+  /**
+   * 删除客户
+   * @param {number} id - 客户ID
+   * @returns {Promise<import('@/types/common').ApiResponse<null>>}
+   */
   deleteCustomer(id) {
     return Promise.resolve({ code: 200, msg: '删除成功' })
   },
 
   // ═══ 库存 ═══
+  /**
+   * 获取库存列表（分页+搜索+分类筛选）
+   * @param {import('@/types/common').PageParams} [params]
+   * @returns {Promise<import('@/types/common').ApiResponse<import('@/types/common').PageResult<import('@/types/stock').Stock>>>}
+   */
   getStocks(params = {}) {
     let list = [...mockInventory]
     const { page = 1, size = 10, keyword = '', category = '' } = params
@@ -251,16 +321,30 @@ export const api = {
     })
   },
 
+  /**
+   * 更新库存
+   * @param {number} id - 商品ID
+   * @param {import('@/types/stock').StockForm} data - 库存表单
+   * @returns {Promise<import('@/types/common').ApiResponse<null>>}
+   */
   updateStock(id, data) {
     return Promise.resolve({ code: 200, msg: '更新成功' })
   },
 
   // ═══ 销售报表 ═══
+  /**
+   * 获取销售报表
+   * @returns {Promise<import('@/types/common').ApiResponse<import('@/types/report').SalesReport>>}
+   */
   getSalesReport() {
     return Promise.resolve({ code: 200, data: mockSalesReport })
   },
 
   // ═══ 系统设置 ═══
+  /**
+   * 获取系统设置
+   * @returns {Promise<import('@/types/common').ApiResponse<import('@/types/setting').SystemSettings>>}
+   */
   getSystemSettings() {
     return Promise.resolve({
       code: 200,
@@ -279,6 +363,11 @@ export const api = {
     })
   },
 
+  /**
+   * 更新系统设置
+   * @param {import('@/types/setting').SettingsForm} data - 设置表单
+   * @returns {Promise<import('@/types/common').ApiResponse<null>>}
+   */
   updateSystemSettings(data) {
     return Promise.resolve({ code: 200, msg: '保存成功' })
   },
