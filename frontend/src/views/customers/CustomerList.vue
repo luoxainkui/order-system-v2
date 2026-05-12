@@ -8,6 +8,8 @@ const total = ref(0)
 const page = ref(1)
 const size = ref(10)
 const keyword = ref('')
+// 输入框本地绑定，避免每次按键触发全组件树响应式追踪
+const inputKeyword = ref('')
 const dialogVisible = ref(false)
 const isEdit = ref(false)
 const formRef = ref(null)
@@ -34,7 +36,7 @@ async function fetchList() {
   loading.value = false
 }
 
-function onSearch() { page.value = 1; fetchList() }
+function onSearch() { keyword.value = inputKeyword.value; page.value = 1; fetchList() }
 function onSizeChange(v) { size.value = v; page.value = 1; fetchList() }
 function onPageChange(v) { page.value = v; fetchList() }
 
@@ -84,17 +86,17 @@ onMounted(fetchList)
     <div class="section-card mb-lg">
       <el-form :inline="true">
         <el-form-item label="关键词">
-          <el-input v-model="keyword" placeholder="姓名/手机号" clearable @keyup.enter="onSearch" />
+          <el-input v-model="inputKeyword" placeholder="姓名/手机号" clearable @keyup.enter="onSearch" />
         </el-form-item>
         <el-form-item>
           <el-button type="primary" @click="onSearch"><el-icon><Search /></el-icon>搜索</el-button>
-          <el-button @click="keyword=''; onSearch()">重置</el-button>
+          <el-button @click="inputKeyword=''; onSearch()">重置</el-button>
         </el-form-item>
       </el-form>
     </div>
 
     <div class="section-card">
-      <el-table :data="list" v-loading="loading" stripe>
+      <el-table :data="list" stripe>
         <el-table-column prop="name" label="姓名" width="100" />
         <el-table-column prop="phone" label="手机号" width="130" />
         <el-table-column prop="email" label="邮箱" width="200" />

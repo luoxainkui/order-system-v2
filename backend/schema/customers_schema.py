@@ -32,10 +32,11 @@ class CustomerResponse(BaseModel):
     phone: str
     email: Optional[str] = None
     company: Optional[str] = None
-    total_orders: int = 0
-    total_amount: float = 0
+    total_orders: int = Field(0, alias="totalOrders")
+    total_amount: float = Field(0, alias="totalAmount")
     address: Optional[str] = None
-    created_at: datetime
+    created_at: datetime = Field(..., alias="createdAt")
 
     class Config:
         from_attributes = True
+        populate_by_name = True

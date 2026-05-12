@@ -27,12 +27,13 @@ class OrderItemSchema(BaseModel):
 class OrderItemResponse(BaseModel):
     """订单条目响应"""
     id: int
-    product_name: str
+    product_name: str = Field(..., alias="productName")
     quantity: int
     price: float
 
     class Config:
         from_attributes = True
+        populate_by_name = True
 
 
 # ══════════════════════════════════════════════
@@ -72,16 +73,17 @@ class OrderUpdateSchema(BaseModel):
 class OrderResponse(BaseModel):
     """订单响应 - 对应前端 types/order.js Order"""
     id: int
-    order_no: str
-    customer_name: str
+    order_no: str = Field(..., alias="orderNo")
+    customer_name: str = Field(..., alias="customerName")
     phone: str
-    total_amount: float
+    total_amount: float = Field(..., alias="totalAmount")
     status: str
-    payment_method: str
+    payment_method: str = Field(..., alias="paymentMethod")
     items: list[OrderItemResponse] = []
     remark: Optional[str] = None
-    delivery_address: Optional[str] = None
-    created_at: datetime
+    delivery_address: Optional[str] = Field(None, alias="deliveryAddress")
+    created_at: datetime = Field(..., alias="createdAt")
 
     class Config:
         from_attributes = True
+        populate_by_name = True

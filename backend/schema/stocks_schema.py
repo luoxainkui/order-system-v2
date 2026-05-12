@@ -17,19 +17,20 @@ class StockUpdateSchema(BaseModel):
 class StockResponse(BaseModel):
     """库存响应 - 对应前端 types/stock.js Stock"""
     id: int
-    product_name: str
+    product_name: str = Field(..., alias="productName")
     sku: Optional[str] = None
-    product_no: str
+    product_no: str = Field(..., alias="productNo")
     category: Optional[str] = None
     price: float
-    current_stock: int
-    safe_stock: int
-    sold_count: int = 0
+    current_stock: int = Field(..., alias="currentStock")
+    safe_stock: int = Field(..., alias="safeStock")
+    sold_count: int = Field(0, alias="soldCount")
     unit: str = "件"
-    stock_level: Optional[str] = None
-    last_in_time: Optional[datetime] = None
-    last_out_time: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    stock_level: Optional[str] = Field(None, alias="stockLevel")
+    last_in_time: Optional[datetime] = Field(None, alias="lastInTime")
+    last_out_time: Optional[datetime] = Field(None, alias="lastOutTime")
+    updated_at: Optional[datetime] = Field(None, alias="updatedAt")
 
     class Config:
         from_attributes = True
+        populate_by_name = True

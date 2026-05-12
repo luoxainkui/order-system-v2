@@ -5,6 +5,19 @@ const appStore = useAppStore()
 const route = useRoute()
 const router = useRouter()
 
+// 需要缓存的列表页名称（来自路由 meta.keepAlive）
+const keepAliveNames = computed(() => {
+  const names = []
+  router.options.routes.forEach((r) => {
+    if (r.children) {
+      r.children.forEach((child) => {
+        if (child.meta?.keepAlive && child.name) names.push(child.name)
+      })
+    }
+  })
+  return names
+})
+
 // 侧边栏菜单（只显示非隐藏项）
 const menuItems = computed(() => {
   const items = []
@@ -189,9 +202,15 @@ function onDropdownCommand(command) {
         </div>
       </el-header>
 
-      <!-- 主内容区 -->
+      <!-- 主内容区（keep-alive 缓存 + 过渡动画）-->
       <el-main class="main-content">
-        <router-view />
+        <router-view v-slot="{ Component }">
+          <transition name="page-fade" mode="out-in">
+            <keep-alive :include="keepAliveNames">
+              <component :is="Component" />
+            </keep-alive>
+          </transition>
+        </router-view>
       </el-main>
     </el-container>
   </el-container>
@@ -336,6 +355,31 @@ function onDropdownCommand(command) {
   padding: 0;
   background: var(--color-bg);
   overflow-y: auto;
+  position: relative;
+}
+
+/* ═══ 挤压式页面过渡动画（南孚电池风格） ═══ */
+/* 新页面：先水平挤压（窄→宽）+ 下方位移回弹 */
+.page-fade-enter-active {
+  transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.page-fade-enter-from {
+  opacity: 0;
+  transform: scaleX(0.92) scaleY(0.94) translateY(16px);
+  filter: blur(2px);
+}
+
+/* 旧页面：横向挤压收缩淡出 */
+.page-fade-leave-active {
+  transition: all 0.3s cubic-bezier(0.36, 0, 0.66, -0.56);
+  position: absolute;
+}
+
+.page-fade-leave-to {
+  opacity: 0;
+  transform: scaleX(0.88) scaleY(0.9);
+  filter: blur(4px);
 }
 
 /* ═══ 通知弹窗 ═══ */

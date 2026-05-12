@@ -144,6 +144,36 @@ export const api = {
     return Promise.resolve({ code: 200, data: mockDashboardStats })
   },
 
+  /**
+   * 获取仪表盘趋势图数据（近7天）
+   * @returns {Promise<import('@/types/common').ApiResponse<{ dates: string[], revenue: number[], orders: number[] }>>}
+   */
+  getDashboardTrend() {
+    const dates = []
+    const revenue = []
+    const orders = []
+    for (let i = 6; i >= 0; i--) {
+      dates.push(now.subtract(i, 'day').format('MM-DD'))
+      revenue.push(Math.floor(Math.random() * 50000 + 8000))
+      orders.push(Math.floor(Math.random() * 60 + 30))
+    }
+    return Promise.resolve({ code: 200, data: { dates, revenue, orders } })
+  },
+
+  /**
+   * 获取品类分布饼图数据
+   * @returns {Promise<import('@/types/common').ApiResponse<{ names: string[], values: number[] }>>}
+   */
+  getCategoryDistribution() {
+    return Promise.resolve({
+      code: 200,
+      data: {
+        names: ['电子产品', '电脑办公', '手机配件', '智能穿戴', '家居生活'],
+        values: [420, 280, 210, 155, 98],
+      },
+    })
+  },
+
   // ═══ 订单 ═══
   /**
    * 获取订单列表（分页+搜索）

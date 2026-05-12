@@ -2,7 +2,7 @@
 报表 Schema - 对应前端 types/report.js
 纯聚合查询，无 model 层
 """
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class ChartData(BaseModel):
@@ -19,9 +19,12 @@ class CategoryChart(BaseModel):
 
 class SalesReportResponse(BaseModel):
     """销售报表响应 - 对应前端 types/report.js SalesReport"""
-    total_revenue: float
-    total_orders: int
-    avg_order_value: float
-    growth_rate: float
-    revenue_chart: ChartData
-    category_chart: CategoryChart
+    total_revenue: float = Field(..., alias="totalRevenue")
+    total_orders: int = Field(..., alias="totalOrders")
+    avg_order_value: float = Field(..., alias="avgOrderValue")
+    growth_rate: float = Field(..., alias="growthRate")
+    revenue_chart: ChartData = Field(..., alias="revenueChart")
+    category_chart: CategoryChart = Field(..., alias="categoryChart")
+
+    class Config:
+        populate_by_name = True

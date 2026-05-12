@@ -26,16 +26,17 @@ class SettingsUpdateSchema(BaseModel):
 class SettingsResponse(BaseModel):
     """设置响应 - 对应前端 types/setting.js SystemSettings"""
     id: int
-    site_name: str = ""
+    site_name: str = Field("", alias="siteName")
     logo: str = ""
-    contact_phone: str = ""
-    contact_email: str = ""
-    order_auto_confirm_hours: int = 48
-    low_stock_alert: bool = True
-    low_stock_threshold: int = 20
-    sms_notify: bool = False
-    email_notify: bool = False
-    maintenance_mode: bool = False
+    contact_phone: str = Field("", alias="contactPhone")
+    contact_email: str = Field("", alias="contactEmail")
+    order_auto_confirm_hours: int = Field(48, alias="orderAutoConfirmHours")
+    low_stock_alert: bool = Field(True, alias="lowStockAlert")
+    low_stock_threshold: int = Field(20, alias="lowStockThreshold")
+    sms_notify: bool = Field(False, alias="smsNotify")
+    email_notify: bool = Field(False, alias="emailNotify")
+    maintenance_mode: bool = Field(False, alias="maintenanceMode")
 
     class Config:
         from_attributes = True
+        populate_by_name = True

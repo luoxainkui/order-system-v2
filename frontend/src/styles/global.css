@@ -203,6 +203,29 @@ a {
   font-weight: 500;
 }
 
+/* ═══ NProgress 进度条主题色 ═══ */
+#nprogress .bar {
+  background: var(--color-primary) !important;
+  height: 2px !important;
+}
+
+#nprogress .peg {
+  box-shadow: 0 0 10px var(--color-primary), 0 0 5px var(--color-primary) !important;
+}
+
+/* ═══ 隐藏 Element Plus 表格/全局 loading 遮罩圆圈 ═══ */
+.el-loading-mask {
+  background-color: transparent !important;
+}
+
+.el-loading-spinner {
+  display: none !important;
+}
+
+.el-loading-mask.is-fullscreen .el-loading-spinner {
+  display: none !important;
+}
+
 /* ═══ 通用工具类 ═══ */
 .page-container {
   padding: var(--spacing-xl);

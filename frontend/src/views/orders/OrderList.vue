@@ -11,6 +11,10 @@ const size = ref(10)
 const keyword = ref('')
 const statusFilter = ref('')
 
+// 输入框本地绑定，避免每次按键触发全组件树响应式追踪
+const inputKeyword = ref('')
+const inputStatus = ref('')
+
 const statusMap = {
   pending: { text: '待处理', type: 'warning' },
   processing: { text: '处理中', type: 'primary' },
@@ -39,6 +43,9 @@ async function fetchOrders() {
 }
 
 function onSearch() {
+  // 仅在点击搜索时同步输入框值到查询参数
+  keyword.value = inputKeyword.value
+  statusFilter.value = inputStatus.value
   page.value = 1
   fetchOrders()
 }
@@ -94,14 +101,14 @@ onMounted(fetchOrders)
       <el-form :inline="true" class="search-form">
         <el-form-item label="关键词">
           <el-input
-            v-model="keyword"
+            v-model="inputKeyword"
             placeholder="订单号 / 客户名 / 手机号"
             clearable
             @keyup.enter="onSearch"
           />
         </el-form-item>
         <el-form-item label="状态">
-          <el-select v-model="statusFilter" placeholder="全部" clearable @change="onSearch">
+          <el-select v-model="inputStatus" placeholder="全部" clearable>
             <el-option
               v-for="(s, k) in statusMap"
               :key="k"
@@ -115,14 +122,14 @@ onMounted(fetchOrders)
             <el-icon><Search /></el-icon>
             搜索
           </el-button>
-          <el-button @click="keyword = ''; statusFilter = ''; onSearch()">重置</el-button>
+          <el-button @click="inputKeyword = ''; inputStatus = ''; onSearch()">重置</el-button>
         </el-form-item>
       </el-form>
     </div>
 
     <!-- 表格 -->
     <div class="section-card">
-      <el-table :data="list" v-loading="loading" stripe>
+      <el-table :data="list" stripe>
         <el-table-column prop="orderNo" label="订单号" width="200" />
         <el-table-column prop="customerName" label="客户" width="100" />
         <el-table-column prop="phone" label="联系电话" width="140" />
